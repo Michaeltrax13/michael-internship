@@ -538,6 +538,8 @@ header .header-col.mid .social-icons {
   min-height: 360px;
 }
 
+
+
 /* ================================================== */
 
 /* navigation */
@@ -6918,6 +6920,41 @@ a.btn-right {
 
 .de-team-list .social a:hover {
   color: #fff;
+}
+
+.skeleton-box {
+  background-color: #ffffff;
+  width: 100%;
+  height: 308px;
+  margin: 0 auto;
+  border: solid 1px #dddddd;
+}
+
+.owl-theme__nftImg--skeleton {
+  position: relative;
+  background-color: #e0e0e0;
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+}
+
+.owl-theme__authorImg--skeleton {
+  width: 60px;
+  background-color: #e0e0e0;
+  height: 60px;
+  border-radius: 100%;
+}
+
+.owl-theme__title--skeleton {
+  width: 200px;
+  height: 19px;
+  background-color: #e0e0e0;
+}
+
+.owl-theme__code--skeleton {
+  width: 150px;
+  height: 18px;
+  background-color: #e0e0e0;
 }
 
 /* testimonial
@@ -15145,7 +15182,7 @@ a.btn-slider:hover {
   margin: 0 6px;
   display: inline-block;
   zoom: 1;
-  *display: inline;
+  display: inline;
 }
 
 .testi-slider .flex-control-paging li a {
@@ -16655,7 +16692,7 @@ img {
   height: 1em;
   position: relative;
   overflow: hidden;
-  background-color: #dddbdd;
+  background-color: #e0e0e0;
 }
 
 .skeleton-box::after {
