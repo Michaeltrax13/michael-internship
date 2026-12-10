@@ -6937,19 +6937,20 @@ a.btn-right {
   background-color: #e0e0e0;
   height: 60px;
   border-radius: 100%;
-  margin: 0 6px;
 }
 
 .owl-theme__title--skeleton {
   width: 200px;
   height: 19px;
   background-color: #e0e0e0;
+  margin: 8px 0;
 }
 
 .owl-theme__code--skeleton {
   width: 150px;
   height: 18px;
   background-color: #e0e0e0;
+  margin-bottom: 6px;
 }
 
 /* testimonial
@@ -16683,7 +16684,9 @@ img {
 }
 
 .skeleton-box {
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   height: 1em;
   position: relative;
   overflow: hidden;
@@ -16693,6 +16696,7 @@ img {
   height: 308px;
   margin: 0 auto;
   border: solid 1px #dddddd;
+  border-radius: 12px;
 }
 
 .skeleton-box::after {

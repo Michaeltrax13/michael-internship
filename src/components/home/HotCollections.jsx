@@ -23,7 +23,7 @@ const HotCollections = () => {
       } finally {
         setTimeout(() => {
           setLoading(false)
-        }, 50000)
+        }, 5000)
       }   
   }
   fetchData()
