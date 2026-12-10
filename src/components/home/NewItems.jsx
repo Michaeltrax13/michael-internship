@@ -1,9 +1,30 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
+import axios from "axios";
+import Skeleton from "../UI/Skeleton";
 
 const NewItems = () => {
+  const [itemsData, setItemsData] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function fetchNewItems() {
+      try {
+        setLoading(true)
+        const { data } = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections`)
+        setItemsData(data)
+      } catch(error) {
+        console.error("Error fetching New Items Data", error)
+      } finally {
+        setTimeout(() => {
+          setLoading(false)
+        }, 5000)
+      }
+    }
+    fetchNewItems()
+  }, [])
+
+
   return (
     <section id="section-items" className="no-bottom">
       <div className="container">
@@ -14,17 +35,19 @@ const NewItems = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          {new Array(4).fill(0).map((_, index) => (
+            {loading ? Array.from({ length: 4 }).map((_, index) => (
+              <Skeleton key={index} />
+            )) : itemsData.slice(0,6).map((itemsData) => (
             <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link
-                    to="/author"
+                    to={`/authorImg/${itemsData.authorImage}`}
                     data-bs-toggle="tooltip"
                     data-bs-placement="top"
                     title="Creator: Monica Lucas"
                   >
-                    <img className="lazy" src={AuthorImage} alt="" />
+                    <img className="lazy" src={itemsData.authorImage} alt="" />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
