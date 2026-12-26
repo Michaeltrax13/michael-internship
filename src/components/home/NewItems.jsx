@@ -2,6 +2,11 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Skeleton from "../UI/Skeleton";
+import OwlCarousel from "react-owl-carousel"
+import 'owl.carousel/dist/assets/owl.carousel.css';
+import 'owl.carousel/dist/assets/owl.theme.default.css';
+import Countdown from "./Countdown";
+
 
 const NewItems = () => {
   const [itemsData, setItemsData] = useState([])
@@ -11,7 +16,7 @@ const NewItems = () => {
     async function fetchNewItems() {
       try {
         setLoading(true)
-        const { data } = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections`)
+        const { data } = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems`)
         setItemsData(data)
       } catch(error) {
         console.error("Error fetching New Items Data", error)
@@ -35,14 +40,19 @@ const NewItems = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
+          <OwlCarousel key={loading ? "loading" : "loaded"} className="owl-theme" items={4} autoplay={!loading} loop={!loading} margin={10} nav responsive={{
+                      0: {items: 1},
+                      768: {items: 2},
+                      992: {items: 4}
+              }}>
             {loading ? Array.from({ length: 4 }).map((_, index) => (
               <Skeleton key={index} />
             )) : itemsData.slice(0,6).map((itemsData) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
+            <div className="coll">
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link
-                    to={`/authorImg/${itemsData.authorImage}`}
+                    to={`/author/${itemsData.authorId}`}
                     data-bs-toggle="tooltip"
                     data-bs-placement="top"
                     title="Creator: Monica Lucas"
@@ -51,7 +61,10 @@ const NewItems = () => {
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
-                <div className="de_countdown">5h 30m 32s</div>
+                {/* Dynamic countdown timer from API */}
+                {itemsData.expiryDate && (
+                  <Countdown expiryDate={itemsData.expiryDate} />
+                )}
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
@@ -74,7 +87,7 @@ const NewItems = () => {
 
                   <Link to="/item-details">
                     <img
-                      src={nftImage}
+                      src={itemsData.nftImage}
                       className="lazy nft__item_preview"
                       alt=""
                     />
@@ -82,17 +95,18 @@ const NewItems = () => {
                 </div>
                 <div className="nft__item_info">
                   <Link to="/item-details">
-                    <h4>Pinky Ocean</h4>
+                    <h4>{itemsData.title}</h4>
                   </Link>
-                  <div className="nft__item_price">3.08 ETH</div>
+                  <div className="nft__item_price">{itemsData.price} ETH</div>
                   <div className="nft__item_like">
                     <i className="fa fa-heart"></i>
-                    <span>69</span>
+                    <span>{itemsData.likes}</span>
                   </div>
                 </div>
               </div>
             </div>
           ))}
+        </OwlCarousel>
         </div>
       </div>
     </section>
