@@ -5,7 +5,7 @@ const Countdown = ({ expiryDate }) => {
 
   useEffect(() => {
     // If the API item has no expiryDate, do nothing
-    if (!expiryDate) return;
+    if (!expiryDate) return "00:00:00";
 
     const updateTimer = () => {
       const millisLeft = expiryDate - Date.now();
@@ -38,7 +38,7 @@ const Countdown = ({ expiryDate }) => {
   }, [expiryDate]);
 
   // Return nothing if there is no expiryDate
-  if (!expiryDate) return null;
+  if (!expiryDate) return "00:00:00";
 
   return <div className="de_countdown">{timeText}</div>;
 };
