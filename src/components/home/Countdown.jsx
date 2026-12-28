@@ -22,7 +22,7 @@ const Countdown = ({ expiryDate }) => {
 
   useEffect(() => {
     if (expiryDate == null) {
-      setTimeText("00:00:00");
+      setTimeText("");
       return;
     }
 
@@ -41,6 +41,10 @@ const Countdown = ({ expiryDate }) => {
 
     return () => clearInterval(intervalId);
   }, [expiryDate]);
+
+    if (expiryDate == null) {
+      return null
+    }
 
   return <div className="de_countdown">{timeText}</div>;
 };

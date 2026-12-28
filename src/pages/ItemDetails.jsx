@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import EthImage from "../images/ethereum.svg";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import nftImage from "../images/nftImage.jpg";
 import axios from "axios";
 
 
 const ItemDetails = () => {
-
-  const [itemsInfo, setItemsInfo] = useState([])
+  const { title } = useParams()
+  const [itemsInfo, setItemsInfo] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -16,7 +16,7 @@ const ItemDetails = () => {
       try {
         setLoading(true)
         const { data } = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems`)
-        setItemsInfo(data)
+        setItemsInfo(data.find((item) => item.title === title))
       } catch(error) {
         console.error("Error fetching New Items Info", error)
       } finally {
@@ -26,7 +26,7 @@ const ItemDetails = () => {
       }
     }
     fetchItemsInfo()
-  }, [])
+  }, [title])
 
   return (
     <div id="wrapper">
@@ -37,14 +37,14 @@ const ItemDetails = () => {
             <div className="row">
               <div className="col-md-6 text-center">
                 <img
-                  src={nftImage}
+                  src={itemsInfo?.nftImage}
                   className="img-fluid img-rounded mb-sm-30 nft-image"
                   alt=""
                 />
               </div>
               <div className="col-md-6">
                 <div className="item_info">
-                  <h2>Rainbow Style #194</h2>
+                  <h2>{itemsInfo?.title}</h2>
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
@@ -53,7 +53,7 @@ const ItemDetails = () => {
                     </div>
                     <div className="item_info_like">
                       <i className="fa fa-heart"></i>
-                      74
+                      {itemsInfo?.likes}
                     </div>
                   </div>
                   <p>
@@ -67,7 +67,7 @@ const ItemDetails = () => {
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
-                            <img className="lazy" src={AuthorImage} alt="" />
+                            <img className="lazy" src={itemsInfo?.authorImage} alt="" />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
@@ -97,7 +97,7 @@ const ItemDetails = () => {
                     <h6>Price</h6>
                     <div className="nft-item-price">
                       <img src={EthImage} alt="" />
-                      <span>1.85</span>
+                      <span>{itemsInfo?.price}</span>
                     </div>
                   </div>
                 </div>

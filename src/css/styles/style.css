@@ -16758,8 +16758,8 @@ img {
 
 /*New item*/
  @media (max-width: 768px) {
-  .nft__item_wrap {
+  .nft__item_wrap a {
     margin: 12px 0;
-    height: 380px;
+    width: 60%;
   }
  }

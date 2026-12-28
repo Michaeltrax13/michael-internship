@@ -83,7 +83,7 @@ const NewItems = () => {
                     </div>
                   </div>
 
-                  <Link to="/item-details">
+                  <Link to={`/item-details/${encodeURIComponent(itemsData.title)}`}>
                     <img
                       src={itemsData.nftImage}
                       className="lazy nft__item_preview"
