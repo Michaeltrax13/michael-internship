@@ -16755,3 +16755,11 @@ img {
 .no-cursor {
   cursor: not-allowed;
 }
+
+/*New item*/
+ @media (max-width: 768px) {
+  .nft__item_wrap {
+    margin: 12px 0;
+    height: 380px;
+  }
+ }

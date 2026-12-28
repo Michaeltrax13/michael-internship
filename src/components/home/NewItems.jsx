@@ -55,16 +55,14 @@ const NewItems = () => {
                     to={`/author/${itemsData.authorId}`}
                     data-bs-toggle="tooltip"
                     data-bs-placement="top"
-                    title="Creator: Monica Lucas"
+                    title={`${itemsData.title}`}
                   >
                     <img className="lazy" src={itemsData.authorImage} alt="" />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
                 {/* Dynamic countdown timer from API */}
-                {itemsData.expiryDate && (
-                  <Countdown expiryDate={itemsData.expiryDate} />
-                )}
+                <Countdown expiryDate={itemsData.expiryDate} />
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
