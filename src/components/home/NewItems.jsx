@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import Skeleton from "../UI/Skeleton";
 import OwlCarousel from "react-owl-carousel"
 import 'owl.carousel/dist/assets/owl.carousel.css';
 import 'owl.carousel/dist/assets/owl.theme.default.css';
 import Countdown from "./Countdown";
+import SkeletonNewItems from "../UI/SkeletonNewItems";
 
 
 const NewItems = () => {
@@ -46,7 +46,7 @@ const NewItems = () => {
                       992: {items: 4}
               }}>
             {loading ? Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} />
+              <SkeletonNewItems key={index} />
             )) : itemsData.slice(0,6).map((itemsData) => (
             <div className="coll">
               <div className="nft__item">
