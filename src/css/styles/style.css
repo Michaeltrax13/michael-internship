@@ -16755,3 +16755,109 @@ img {
 .no-cursor {
   cursor: not-allowed;
 }
+
+
+
+/*New item*/
+.newItems__skeleton--box {
+  display: flex;
+  flex-direction: column;
+  height: 1em;
+  position: relative;
+  overflow: hidden;
+  background-color: #e0e0e0;
+  background-color: #ffffff;
+  width: 100%;
+  height: 440px;
+  margin: 0 auto;
+  border: solid 1px #dddddd;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.newItems__skeleton--box::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  -webkit-animation: shimmer 2s infinite;
+  animation: shimmer 2s infinite;
+  content: "";
+}
+@-webkit-keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.newItems__nftImg--skeleton {
+  display: flex;
+  position: relative;
+  background-color: #e0e0e0;
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  vertical-align: middle;
+  margin-bottom: 30px;
+}
+
+.newItems__title--skeleton {
+  width: 60px;
+  height: 19px;
+  background-color: #e0e0e0;
+  margin: 8px 0;
+  margin-bottom: 20px;
+}
+
+.newItems__detail--skeleton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.newItems__price--skeleton {
+  width: 60px;
+  height: 19px;
+  background-color: #e0e0e0;
+  margin: 8px 0;
+}
+
+.newItems__heart {
+  width: 14px;
+  height: 14px;
+}
+
+.newItems__likes--skeleton {
+  display: flex;
+  flex-direction: row;
+}
+
+.newItems__likes {
+  width: 30px;
+  height: 19px;
+  background-color: #e0e0e0;
+  margin: 0 4px;
+}
+
+
+
+ @media (max-width: 768px) {
+  .nft__item_wrap a {
+    margin: 12px 0;
+    width: 50%;
+  }
+ }
