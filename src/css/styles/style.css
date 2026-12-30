@@ -13314,6 +13314,7 @@ a.read_more i {
   -webkit-column-gap: 20px;
   column-count: 4;
   column-gap: 20px;
+  padding-left: 2rem;
 }
 
 
@@ -16606,6 +16607,7 @@ img {
     -webkit-column-gap: 20px;
     column-count: 1;
     column-gap: 20px;
+    align-items: center;
   }
 
   header a.btn-main {
@@ -16864,19 +16866,23 @@ img {
  }
 
  /*Top Sellers*/
+ .topseller__list li {
+  
+ }
+
   .topseller__list {
     align-items: center;
   }
 
   .skeleton-author__box {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    vertical-align: middle;
     
   } 
   
   .skeleton-author__box--details {
     display: flex;
-    margin-top: 20px;
     align-items: center;
   }
  
@@ -16904,4 +16910,26 @@ img {
     width: 60px;
     height: 20px;
     background-color: #e0e0e0;
+  }
+
+  .col-md-12 {
+    column-gap: 20px;
+  }
+
+  .author_list_info {
+    margin-bottom: 40px;
+  }
+
+  .author__pp--info li{
+    margin: 0 40px;
+    align-items: center;
+
+  }
+
+  .seller__authorId {
+    margin-bottom: 12px;
+  }
+
+  .seller__price {
+
   }

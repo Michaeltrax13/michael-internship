@@ -48,7 +48,7 @@ const TopSellers = () => {
                     </li>  
                     ))
                 : sellerData.map((seller) => (
-                    <li key={seller.id || seller.authorId}>
+                    <li className="author__pp--info" key={seller.id || seller.authorId}>
                       <div className="author_list_pp">
                         <Link to={`/author/${seller.authorId}`}>
                           <img
@@ -60,10 +60,10 @@ const TopSellers = () => {
                         </Link>
                       </div>
                       <div className="author_list_info">
-                        <Link to={`/author/${seller.authorId}`}>
+                        <Link className="seller__authorId" to={`/author/${seller.authorId}`}>
                           {seller.authorName}
                         </Link>
-                        <span>{seller.price} ETH</span>
+                        <span className="seller__price">{seller.price} ETH</span>
                       </div>
                     </li>
                   ))}
