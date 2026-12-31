@@ -3,6 +3,10 @@ import React from "react";
 const SkeletonNewItems = () => {
   return (
     <div className="newItems__skeleton--box">
+        <div className="author_list_pp">
+            <div className="skeleton-author__authorImg"></div>
+            <i className="fa fa-check"></i>
+        </div>
         <div className="newItems__nftImg--skeleton"></div>
         <div className="newItems__title--skeleton"></div>
         <div className="newItems__detail--skeleton">

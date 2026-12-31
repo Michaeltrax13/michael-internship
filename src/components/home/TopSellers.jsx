@@ -20,7 +20,7 @@ const TopSellers = () => {
       } finally {
         setTimeout(() => {
           setLoading(false)
-        }, 500000)
+        }, 5000)
       }
     }
     fetchTopSellers()
