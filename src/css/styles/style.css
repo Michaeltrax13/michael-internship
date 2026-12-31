@@ -6932,11 +6932,29 @@ a.btn-right {
 }
 
 .owl-theme__authorImg--skeleton {
+  position: relative;
   vertical-align: middle;
   width: 60px;
   background-color: #e0e0e0;
   height: 60px;
   border-radius: 100%;
+}
+
+.owl-theme__authorImg--skeleton .fa-check {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.fa-check {
+  font-size: 10px;
+  color: #ffffff;
+}
+
+.owl-theme__check {
+  padding: 3px;
+  border-radius: 100%;
+  background: #8364E2;
 }
 
 .owl-theme__title--skeleton {
@@ -13314,21 +13332,25 @@ a.read_more i {
   -webkit-column-gap: 20px;
   column-count: 4;
   column-gap: 20px;
+  padding-left: 2rem;
 }
+
 
 .author_list li {
   position: relative;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .author_list_pp {
-  margin-top: 2px;
   position: absolute;
   display: inline-block;
   width: 50px;
   height: auto;
-  margin-left: 10px;
   z-index: 10;
+}
+
+.author_list_pp .owl-theme_pp {
+  display: flex;
 }
 
 .author_list_pp img {
@@ -16605,6 +16627,7 @@ img {
     -webkit-column-gap: 20px;
     column-count: 1;
     column-gap: 20px;
+    align-items: center;
   }
 
   header a.btn-main {
@@ -16756,6 +16779,13 @@ img {
   cursor: not-allowed;
 }
 
+/*Hot Collections*/
+
+.owl-theme__author--list {
+  display: flex;
+  
+
+}
 
 
 /*New item*/
@@ -16813,6 +16843,7 @@ img {
   border-radius: 12px;
   vertical-align: middle;
   margin-bottom: 30px;
+  margin-top: 60px;
 }
 
 .newItems__title--skeleton {
@@ -16861,3 +16892,66 @@ img {
     width: 50%;
   }
  }
+
+ /*Top Sellers*/
+
+  .topseller__list {
+    align-items: center;
+  }
+
+  .skeleton-author__box {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    
+  } 
+  
+  .skeleton-author__box--details {
+    display: flex;
+    align-items: center;
+  }
+ 
+  .skeleton-author__authorImg {
+    width: 50px;
+    height: 50px;
+    margin: 0 4px;
+    border-radius: 100%;
+    background-color: #e0e0e0;
+  }
+
+  .skeleton-author__details {
+    display: flex;
+    flex-direction: column;
+    margin: 16px 8px;
+  }
+
+  .skeleton-author__name {
+    width: 106px;
+    height: 20px;
+    margin-bottom: 4px;
+    background-color: #e0e0e0;
+  }
+
+  .skeleton-author__price {
+    width: 60px;
+    height: 16px;
+    background-color: #e0e0e0;
+  }
+
+  .col-md-12 {
+    column-gap: 20px;
+  }
+
+  .author_list_info {
+    margin-bottom: 40px;
+  }
+
+  .author__pp--info li{
+    margin: 0 40px;
+    align-items: center;
+
+  }
+
+  .seller__authorId {
+    margin-bottom: 12px;
+  }
